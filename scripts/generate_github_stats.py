@@ -2,13 +2,14 @@
 """Fetch live GitHub stats and write Tokyo Night SVG cards.
 
 Stars, commits, PRs, issues, followers, languages, total contributions, and
-longest streak refresh every 6 hours. Current streak follows GitHub's own
-contribution-day rules and timezone, so it only changes when GitHub's
-calendar would change it — not on the 6-hour clock.
+longest streak include private repository activity and refresh every 2 hours.
+Current streak follows GitHub's own contribution-day rules and timezone, so it
+only changes when GitHub's calendar would change it — not on the refresh clock.
 """
 from __future__ import annotations
 
 import json
+import math
 import os
 import subprocess
 import sys
@@ -42,7 +43,7 @@ THEME = {
 
 
 def token() -> str:
-    for key in ("GITHUB_TOKEN", "GH_TOKEN", "GH_PAT"):
+    for key in ("GH_PAT", "GH_TOKEN", "GITHUB_TOKEN"):
         value = os.environ.get(key)
         if value:
             return value
@@ -104,7 +105,6 @@ query ($login: String!, $from: DateTime!, $to: DateTime!) {
       first: 100
       ownerAffiliations: OWNER
       isFork: false
-      privacy: PUBLIC
       orderBy: { field: STARGAZERS, direction: DESC }
     ) {
       pageInfo { hasNextPage endCursor }
@@ -133,7 +133,6 @@ query ($login: String!, $cursor: String!) {
       after: $cursor
       ownerAffiliations: OWNER
       isFork: false
-      privacy: PUBLIC
       orderBy: { field: STARGAZERS, direction: DESC }
     ) {
       pageInfo { hasNextPage endCursor }
@@ -154,6 +153,7 @@ query ($login: String!, $from: DateTime!, $to: DateTime!) {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       restrictedContributionsCount
+      totalPullRequestReviewContributions
     }
   }
 }
@@ -185,6 +185,7 @@ def fetch() -> dict:
 
     created = datetime.fromisoformat(data["createdAt"].replace("Z", "+00:00"))
     commits = 0
+    reviews = 0
     for year in range(created.year, now.year + 1):
         start = datetime(year, 1, 1, tzinfo=timezone.utc)
         end = datetime(year + 1, 1, 1, tzinfo=timezone.utc)
@@ -193,6 +194,7 @@ def fetch() -> dict:
             {"login": USERNAME, "from": iso(start), "to": iso(end)},
         )["user"]["contributionsCollection"]
         commits += year_data["totalCommitContributions"] + year_data["restrictedContributionsCount"]
+        reviews += year_data["totalPullRequestReviewContributions"]
 
     stars = sum(repo["stargazerCount"] for repo in repos)
     langs: dict[str, dict] = {}
@@ -214,6 +216,7 @@ def fetch() -> dict:
         "name": data["name"] or data["login"],
         "stars": stars,
         "commits": commits,
+        "reviews": reviews,
         "prs": data["pullRequests"]["totalCount"],
         "issues": data["issues"]["totalCount"],
         "contributed_to": data["repositoriesContributedTo"]["totalCount"],
@@ -328,32 +331,79 @@ def icon(name: str, x: int, y: int) -> str:
     )
 
 
+def calculate_rank(
+    commits: int,
+    prs: int,
+    issues: int,
+    reviews: int,
+    stars: int,
+    followers: int,
+) -> tuple[str, float]:
+    """Match github-readme-stats all-commits rank calculation."""
+    exp_cdf = lambda x: 1.0 - 2.0 ** (-x)
+    log_cdf = lambda x: x / (1.0 + x)
+
+    total_weight = 2 + 3 + 1 + 1 + 4 + 1
+    score = (
+        2 * exp_cdf(commits / 1000)
+        + 3 * exp_cdf(prs / 50)
+        + 1 * exp_cdf(issues / 25)
+        + 1 * exp_cdf(reviews / 2)
+        + 4 * log_cdf(stars / 50)
+        + 1 * log_cdf(followers / 10)
+    ) / total_weight
+    percentile = (1.0 - score) * 100.0
+    thresholds = (1.0, 12.5, 25.0, 37.5, 50.0, 62.5, 75.0, 87.5, 100.0)
+    levels = ("S", "A+", "A", "A-", "B+", "B", "B-", "C+", "C")
+    for threshold, level in zip(thresholds, levels):
+        if percentile <= threshold:
+            return level, percentile
+    return "C", percentile
+
+
 def stats_svg(stats: dict) -> str:
     rows = [
-        ("star", "Total Stars", stats["stars"]),
+        ("star", "Total Stars Earned", stats["stars"]),
         ("commits", "Total Commits", stats["commits"]),
         ("prs", "Total PRs", stats["prs"]),
         ("issues", "Total Issues", stats["issues"]),
-        ("contrib", "Contributed to", stats["contributed_to"]),
-        ("followers", "Followers", stats["followers"]),
+        ("contrib", "Contributed to (last year)", stats["contributed_to"]),
     ]
-    height = 50 + len(rows) * 28 + 18
+    height = 211
     items = []
     for i, (key, label, value) in enumerate(rows):
-        y = 58 + i * 28
+        y = 74 + i * 28
         items.append(
-            f'{icon(key, 24, y - 12)}'
-            f'<text class="stat" x="48" y="{y}">{escape(label)}:</text>'
-            f'<text class="stat" x="220" y="{y}">{fmt(value)}</text>'
+            f'{icon(key, 25, y - 12)}'
+            f'<text class="stat" x="50" y="{y}">{escape(label)}:</text>'
+            f'<text class="stat" x="242" y="{y}">{fmt(value)}</text>'
         )
-    return f"""<svg width="495" height="{height}" viewBox="0 0 495 {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(stats['name'])}'s GitHub Stats">
+    level, percentile = calculate_rank(
+        commits=stats["commits"],
+        prs=stats["prs"],
+        issues=stats["issues"],
+        reviews=stats.get("reviews", 0),
+        stars=stats["stars"],
+        followers=stats["followers"],
+    )
+    radius = 40
+    circumference = 2 * math.pi * radius
+    progress = max(0.0, min(1.0, (100.0 - percentile) / 100.0))
+    dash_offset = circumference * (1.0 - progress)
+    return f"""<svg width="495" height="{height}" viewBox="0 0 495 {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(stats['name'])}'s GitHub Stats, Rank: {level}">
   <style>
     .header {{ font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['title']}; }}
     .stat {{ font: 600 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['text']}; }}
+    .rank {{ font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['text']}; }}
   </style>
   <rect width="495" height="{height}" rx="8" fill="{THEME['bg']}"/>
-  <text class="header" x="24" y="36">{escape(stats['name'])}'s GitHub Stats</text>
+  <text class="header" x="25" y="38">{escape(stats['name'])}'s GitHub Stats</text>
   {"".join(items)}
+  <g transform="translate(408, 122)">
+    <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{THEME['title']}" stroke-opacity="0.2" stroke-width="6"/>
+    <circle cx="0" cy="0" r="{radius}" fill="none" stroke="{THEME['title']}" stroke-width="6" stroke-linecap="round" stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dash_offset:.2f}" transform="rotate(-90)"/>
+    <text class="rank" x="0" y="0" text-anchor="middle" dominant-baseline="central">{level}</text>
+  </g>
 </svg>
 """
 
