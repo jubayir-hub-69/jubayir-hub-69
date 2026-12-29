@@ -1,0 +1,21 @@
+<svg width="778" height="10" viewBox="0 0 778 10" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="section divider">
+  <defs>
+    <linearGradient id="divGrad" x1="0" y1="5" x2="778" y2="5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#EC4899" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#70A5FD" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#70A5FD" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="divGlow" x1="0" y1="5" x2="778" y2="5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#8B5CF6" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#F472B6" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#70A5FD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#70A5FD" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="3" width="778" height="4" rx="2" fill="url(#divGlow)"/>
+  <rect x="0" y="4" width="778" height="2" rx="1" fill="url(#divGrad)"/>
+  <polygon points="389,1 393,5 389,9 385,5" fill="#F472B6"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg width="400" height="158" viewBox="0 0 400 158" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Community Support: Discord moderation and day-to-day community management for active projects I work with.">
+  <defs>
+    <linearGradient id="g_04_bar" x1="0" y1="16" x2="0" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#70A5FD"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="g_04_glow" cx="0%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#70A5FD" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#70A5FD" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="g_04_clip">
+      <rect x="0.5" y="0.5" width="399" height="157" rx="11.5"/>
+    </clipPath>
+  </defs>
+  <style>
+    .title { font: 700 15.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Sans-Serif; fill: #e6edf3; }
+    .desc { font: 400 12.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Sans-Serif; fill: #a9b1d6; }
+    .num { font: 700 11px 'Segoe UI', Consolas, monospace; fill: #70A5FD; }
+    .tag { font: 600 11px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Sans-Serif; fill: #c0caf5; }
+  </style>
+  <g clip-path="url(#g_04_clip)">
+    <rect x="0.5" y="0.5" width="399" height="157" rx="11.5" fill="#1a1b27"/>
+    <rect x="0.5" y="0.5" width="399" height="157" rx="11.5" fill="url(#g_04_glow)"/>
+    <rect x="1" y="16" width="4" height="126" rx="2" fill="url(#g_04_bar)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="399" height="157" rx="11.5" stroke="#2a2e45" stroke-width="1"/>
+  <!-- Icon badge -->
+  <rect x="24" y="20" width="32" height="32" rx="8" fill="#70A5FD" fill-opacity="0.14" stroke="#70A5FD" stroke-opacity="0.35" stroke-width="1"/>
+  <g transform="translate(31, 27)">
+    <path d="M9 1.8L15 4.2V8.8C15 12.5 12.4 15.2 9 16.5C5.6 15.2 3 12.5 3 8.8V4.2L9 1.8Z" stroke="#70A5FD" stroke-width="1.65" stroke-linejoin="round"/><path d="M6.5 9.2L8.2 10.9L11.8 7.3" stroke="#70A5FD" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Title & index pill -->
+  <text class="title" x="68" y="41">Community Support</text>
+  <rect x="348" y="25" width="30" height="20" rx="6" fill="#70A5FD" fill-opacity="0.12" stroke="#70A5FD" stroke-opacity="0.28" stroke-width="1"/>
+  <text class="num" x="363" y="38.5" text-anchor="middle">04</text>
+  <!-- Description -->
+  <text class="desc" x="24" y="79">Discord moderation and day-to-day community</text>
+  <text class="desc" x="24" y="98">management for active projects I work with.</text>
+  <!-- Tags -->
+  <rect x="24" y="120" width="66" height="22" rx="6" fill="#23273a" stroke="#70A5FD" stroke-opacity="0.32" stroke-width="1"/><text class="tag" x="57.0" y="134.5" text-anchor="middle">Discord</text><rect x="98" y="120" width="87" height="22" rx="6" fill="#23273a" stroke="#70A5FD" stroke-opacity="0.32" stroke-width="1"/><text class="tag" x="141.5" y="134.5" text-anchor="middle">Moderation</text><rect x="193" y="120" width="80" height="22" rx="6" fill="#23273a" stroke="#70A5FD" stroke-opacity="0.32" stroke-width="1"/><text class="tag" x="233.0" y="134.5" text-anchor="middle">Community</text>
+</svg>

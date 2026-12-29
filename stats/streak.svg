@@ -1,23 +1,26 @@
-<svg width="660" height="195" viewBox="0 0 660 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Streak">
+<svg width="778" height="172" viewBox="0 0 778 172" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Streak">
   <style>
-    .label { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #70a5fd; }
-    .num { font: 800 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #38bdae; }
-    .sub { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: #565f89; }
-    .big { font: 800 36px 'Segoe UI', Ubuntu, Sans-Serif; fill: #bb9af7; }
+    .label { font: 600 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #70a5fd; }
+    .num { font: 800 30px 'Segoe UI', Ubuntu, Sans-Serif; fill: #38bdae; }
+    .sub { font: 400 11.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #565f89; }
+    .big { font: 800 34px 'Segoe UI', Ubuntu, Sans-Serif; fill: #bb9af7; }
   </style>
-  <rect width="660" height="195" rx="8" fill="#1a1b27"/>
-  <g transform="translate(110,98)" text-anchor="middle">
-    <text class="num" y="0">911</text>
+  <rect x="0.5" y="0.5" width="777" height="171" rx="10" fill="#1a1b27" stroke="#2a2e45" stroke-width="1"/>
+  <line x1="259" y1="28" x2="259" y2="144" stroke="#2a2e45" stroke-width="1"/>
+  <line x1="519" y1="28" x2="519" y2="144" stroke="#2a2e45" stroke-width="1"/>
+  <g transform="translate(130,80)" text-anchor="middle">
+    <text class="num" y="0">914</text>
     <text class="label" y="28">Total Contributions</text>
     <text class="sub" y="48">Past year</text>
   </g>
-  <g transform="translate(330,98)" text-anchor="middle">
-    <circle cx="0" cy="-8" r="46" fill="none" stroke="#bb9af7" stroke-width="3"/>
-    <text class="big" y="6">4</text>
-    <text class="label" y="58">Current Streak</text>
-    <text class="sub" y="76">Dec 25, 2026 — Dec 28, 2026</text>
+  <g transform="translate(389,80)" text-anchor="middle">
+    <circle cx="0" cy="-12" r="42" fill="none" stroke="#bb9af7" stroke-opacity="0.2" stroke-width="4"/>
+    <circle cx="0" cy="-12" r="42" fill="none" stroke="#bb9af7" stroke-width="3"/>
+    <text class="big" y="0">5</text>
+    <text class="label" y="52">Current Streak</text>
+    <text class="sub" y="70">Dec 25, 2026 — Dec 29, 2026</text>
   </g>
-  <g transform="translate(550,98)" text-anchor="middle">
+  <g transform="translate(648,80)" text-anchor="middle">
     <text class="num" y="0">18</text>
     <text class="label" y="28">Longest Streak</text>
     <text class="sub" y="48">Dec 01, 2026 — Dec 18, 2026</text>

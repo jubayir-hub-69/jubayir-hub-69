@@ -396,7 +396,7 @@ def stats_svg(stats: dict) -> str:
     .stat {{ font: 600 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['text']}; }}
     .rank {{ font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['text']}; }}
   </style>
-  <rect width="495" height="{height}" rx="8" fill="{THEME['bg']}"/>
+  <rect x="0.5" y="0.5" width="494" height="{height - 1}" rx="10" fill="{THEME['bg']}" stroke="#2a2e45" stroke-width="1"/>
   <text class="header" x="25" y="38">{escape(stats['name'])}'s GitHub Stats</text>
   {"".join(items)}
   <g transform="translate(408, 122)">
@@ -420,7 +420,7 @@ def langs_svg(langs: list[dict]) -> str:
     legend = []
     for i, item in enumerate(top):
         pct = item["size"] / total
-        w = max(2, round(bar_w * pct))
+        w = (width - 24 - x) if i == len(top) - 1 else max(2, round(bar_w * pct))
         color = item["color"]
         segments.append(f'<rect x="{x}" y="{bar_y}" width="{w}" height="8" fill="{color}"/>')
         x += w
@@ -431,14 +431,19 @@ def langs_svg(langs: list[dict]) -> str:
             f'<text class="pct" x="{width - 24}" y="{ly}" text-anchor="end">{pct * 100:.1f}%</text>'
         )
     return f"""<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top Languages">
+  <defs>
+    <clipPath id="langBar">
+      <rect x="24" y="{bar_y}" width="{bar_w}" height="8" rx="4"/>
+    </clipPath>
+  </defs>
   <style>
     .header {{ font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['title']}; }}
     .lang {{ font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['text']}; }}
     .pct {{ font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['muted']}; }}
   </style>
-  <rect width="{width}" height="{height}" rx="8" fill="{THEME['bg']}"/>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" fill="{THEME['bg']}" stroke="#2a2e45" stroke-width="1"/>
   <text class="header" x="24" y="32">Most Used Languages</text>
-  {"".join(segments)}
+  <g clip-path="url(#langBar)">{"".join(segments)}</g>
   {"".join(legend)}
 </svg>
 """
@@ -455,26 +460,29 @@ def streak_svg(streak: dict) -> str:
         if streak["longest"]
         else "—"
     )
-    return f"""<svg width="660" height="195" viewBox="0 0 660 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Streak">
+    return f"""<svg width="778" height="172" viewBox="0 0 778 172" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Streak">
   <style>
-    .label {{ font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['title']}; }}
-    .num {{ font: 800 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['text']}; }}
-    .sub {{ font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['muted']}; }}
-    .big {{ font: 800 36px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['ring']}; }}
+    .label {{ font: 600 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['title']}; }}
+    .num {{ font: 800 30px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['text']}; }}
+    .sub {{ font: 400 11.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['muted']}; }}
+    .big {{ font: 800 34px 'Segoe UI', Ubuntu, Sans-Serif; fill: {THEME['ring']}; }}
   </style>
-  <rect width="660" height="195" rx="8" fill="{THEME['bg']}"/>
-  <g transform="translate(110,98)" text-anchor="middle">
+  <rect x="0.5" y="0.5" width="777" height="171" rx="10" fill="{THEME['bg']}" stroke="#2a2e45" stroke-width="1"/>
+  <line x1="259" y1="28" x2="259" y2="144" stroke="#2a2e45" stroke-width="1"/>
+  <line x1="519" y1="28" x2="519" y2="144" stroke="#2a2e45" stroke-width="1"/>
+  <g transform="translate(130,80)" text-anchor="middle">
     <text class="num" y="0">{fmt(streak['total'])}</text>
     <text class="label" y="28">Total Contributions</text>
     <text class="sub" y="48">Past year</text>
   </g>
-  <g transform="translate(330,98)" text-anchor="middle">
-    <circle cx="0" cy="-8" r="46" fill="none" stroke="{THEME['ring']}" stroke-width="3"/>
-    <text class="big" y="6">{fmt(streak['current'])}</text>
-    <text class="label" y="58">Current Streak</text>
-    <text class="sub" y="76">{escape(current_range)}</text>
+  <g transform="translate(389,80)" text-anchor="middle">
+    <circle cx="0" cy="-12" r="42" fill="none" stroke="{THEME['ring']}" stroke-opacity="0.2" stroke-width="4"/>
+    <circle cx="0" cy="-12" r="42" fill="none" stroke="{THEME['ring']}" stroke-width="3"/>
+    <text class="big" y="0">{fmt(streak['current'])}</text>
+    <text class="label" y="52">Current Streak</text>
+    <text class="sub" y="70">{escape(current_range)}</text>
   </g>
-  <g transform="translate(550,98)" text-anchor="middle">
+  <g transform="translate(648,80)" text-anchor="middle">
     <text class="num" y="0">{fmt(streak['longest'])}</text>
     <text class="label" y="28">Longest Streak</text>
     <text class="sub" y="48">{escape(longest_range)}</text>

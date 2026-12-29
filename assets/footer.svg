@@ -1,0 +1,33 @@
+<svg width="1200" height="110" viewBox="0 0 1200 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neon purple-pink footer wave">
+  <defs>
+    <linearGradient id="waveBack" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#EC4899" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="waveMid" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0.60"/>
+    </linearGradient>
+    <linearGradient id="waveFront" x1="0" y1="0" x2="1200" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="52%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#DB2777"/>
+    </linearGradient>
+    <linearGradient id="waveCrest" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#F472B6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#70A5FD" stop-opacity="0.2"/>
+    </linearGradient>
+    <clipPath id="footerClip">
+      <rect x="0" y="0" width="1200" height="110" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#footerClip)">
+    <path d="M0 52 C 200 12, 420 88, 660 44 C 880 4, 1060 72, 1200 38 L 1200 110 L 0 110 Z" fill="url(#waveBack)"/>
+    <path d="M0 68 C 240 28, 460 94, 720 52 C 940 16, 1080 78, 1200 54 L 1200 110 L 0 110 Z" fill="url(#waveMid)"/>
+    <path d="M0 78 C 260 44, 520 100, 780 64 C 980 36, 1100 80, 1200 66 L 1200 110 L 0 110 Z" fill="url(#waveFront)"/>
+    <path d="M0 78 C 260 44, 520 100, 780 64 C 980 36, 1100 80, 1200 66" stroke="url(#waveCrest)" stroke-width="1.5" fill="none"/>
+  </g>
+</svg>
