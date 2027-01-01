@@ -9,7 +9,7 @@
   <line x1="259" y1="28" x2="259" y2="144" stroke="#2a2e45" stroke-width="1"/>
   <line x1="519" y1="28" x2="519" y2="144" stroke="#2a2e45" stroke-width="1"/>
   <g transform="translate(130,80)" text-anchor="middle">
-    <text class="num" y="0">922</text>
+    <text class="num" y="0">929</text>
     <text class="label" y="28">Total Contributions</text>
     <text class="sub" y="48">Past year</text>
   </g>
